@@ -14,7 +14,7 @@ document.addEventListener(
 );
 
 // Gallery lightbox: click a picture to enlarge it; Esc, the close button or
-// a click on the dark overlay closes it; left/right arrows move between shots.
+// a click on the dark overlay closes it; arrows or buttons move between shots.
 (function () {
   function initLightbox() {
     const galleries = Array.from(document.querySelectorAll(".gallery"));
@@ -25,7 +25,11 @@ document.addEventListener(
     let overlay = null;
     let overlayImage = null;
     let overlayCaption = null;
+    let overlayCount = null;
     let closeButton = null;
+    let prevButton = null;
+    let nextButton = null;
+    let controlsWrap = null;
     let current = -1;
     let lastFocus = null;
 
@@ -41,23 +45,58 @@ document.addEventListener(
       overlay.setAttribute("aria-modal", "true");
       overlay.setAttribute("aria-label", "Imagem ampliada");
 
+      overlayCount = document.createElement("p");
+      overlayCount.className = "lightbox-count";
+
       closeButton = document.createElement("button");
       closeButton.type = "button";
       closeButton.className = "lightbox-close";
       closeButton.setAttribute("aria-label", "Fechar imagem ampliada");
       closeButton.textContent = "×";
 
+      const stage = document.createElement("div");
+      stage.className = "lightbox-stage";
+
       overlayImage = document.createElement("img");
       overlayImage.alt = "";
+      stage.append(overlayImage);
 
       overlayCaption = document.createElement("p");
       overlayCaption.className = "lightbox-caption";
 
-      overlay.append(closeButton, overlayImage, overlayCaption);
+      controlsWrap = document.createElement("div");
+      controlsWrap.className = "lightbox-controls";
+
+      prevButton = document.createElement("button");
+      prevButton.type = "button";
+      prevButton.className = "lightbox-nav";
+      prevButton.setAttribute("aria-label", "Foto anterior");
+      prevButton.textContent = "‹";
+
+      nextButton = document.createElement("button");
+      nextButton.type = "button";
+      nextButton.className = "lightbox-nav";
+      nextButton.setAttribute("aria-label", "Próxima foto");
+      nextButton.textContent = "›";
+
+      controlsWrap.append(prevButton, nextButton);
+      overlay.append(overlayCount, closeButton, stage, overlayCaption, controlsWrap);
       document.body.append(overlay);
 
-      overlay.addEventListener("click", close);
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          close();
+        }
+      });
       closeButton.addEventListener("click", close);
+      prevButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        step(-1);
+      });
+      nextButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        step(1);
+      });
     }
 
     function show(index) {
@@ -74,6 +113,8 @@ document.addEventListener(
       const text = caption ? caption.textContent.trim() : source.alt;
       overlayCaption.textContent = text;
       overlayCaption.hidden = text.length === 0;
+      overlayCount.textContent = (current + 1) + " / " + list.length;
+      controlsWrap.hidden = list.length <= 1;
     }
 
     function open(index) {

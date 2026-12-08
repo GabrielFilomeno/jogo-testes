@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria — Jogo</title>
+  <meta name="description" content="Fotos atuais da Encosta e da Mina e imagens de etapas anteriores do teste.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/nav.js"></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html" aria-current="page">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">Fotos das áreas</p>
+        <h1>Galeria</h1>
+        <p class="lead">Veja como estão a Encosta e a Mina hoje, separadas das capturas anteriores. Clique em qualquer foto para abrir em tela cheia e passar entre elas.</p>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <nav class="subnav" aria-label="Grupos da galeria">
+        <a href="#encosta-atual">Encosta (atual)</a>
+        <a href="#mina-atual">Mina (atual)</a>
+        <a href="#anteriores">Fotos anteriores</a>
+        <a href="combate.html">Fotos grandes do Combate →</a>
+      </nav>
+
+      <section class="section-block" id="encosta-atual" aria-labelledby="encosta-atual-titulo">
+        <div class="badge-row">
+          <span class="badge">Atual · 2026-12-08</span>
+        </div>
+        <h2 id="encosta-atual-titulo">Encosta</h2>
+        <p class="section-intro">Encosta mais compacta, com chão de areia sem repetição, riacho, queda-d'água e mirantes para o vale.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Entrada da Encosta mais compacta, com chão de areia sem repetição.">
+              <img src="img/slope-entrance-2026-12-08.jpg" alt="Entrada da Encosta mais compacta, com chão de areia sem repetição." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Entrada da Encosta mais compacta, com chão de areia sem repetição.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Riacho com plantas, queda-d'água e o vale ao fundo na Encosta.">
+              <img src="img/slope-falls-valley-2026-12-08.jpg" alt="Riacho com plantas, queda-d'água e o vale ao fundo na Encosta." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Riacho com plantas, queda-d'água e o vale ao fundo na Encosta.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Mirante do arco de pedra mostrando o rio e o vale abaixo.">
+              <img src="img/slope-arch-valley-2026-12-08.jpg" alt="Mirante do arco de pedra mostrando o rio e o vale abaixo." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Mirante do arco de pedra mostrando o rio e o vale abaixo.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" id="mina-atual" aria-labelledby="mina-atual-titulo">
+        <div class="badge-row">
+          <span class="badge">Atual · 2026-12-08</span>
+        </div>
+        <h2 id="mina-atual-titulo">Mina</h2>
+        <p class="section-intro">Túnel de entrada com lanternas e áreas internas com a magia acesa em ~60%, iluminando a pedra sem apagar os detalhes.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Trilhos da Mina iluminados pelas lanternas no túnel de entrada.">
+              <img src="img/mine-haulage-2026-12-08.jpg" alt="Trilhos da Mina iluminados pelas lanternas no túnel de entrada." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Trilhos da Mina iluminados pelas lanternas no túnel de entrada.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido.">
+              <img src="img/mine-breach-magic-2026-12-08.jpg" alt="Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Salão das colunas no fundo da Mina com a magia acesa em ~60%.">
+              <img src="img/mine-hall-magic-2026-12-08.jpg" alt="Salão das colunas no fundo da Mina com a magia acesa em ~60%." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Salão das colunas no fundo da Mina com a magia acesa em ~60%.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" id="anteriores" aria-labelledby="anteriores-titulo">
+        <div class="badge-row">
+          <span class="badge badge-muted">Arquivo</span>
+        </div>
+        <h2 id="anteriores-titulo">Fotos anteriores</h2>
+        <p class="section-intro">Registros de etapas anteriores do teste Encosta e Mina, guardados para mostrar a evolução do visual.</p>
+        <div class="gallery" id="gallery">
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: O grupo perto da tartaruga dragão, na Encosta.">
+              <img src="img/encosta-mina-1.jpg" alt="O grupo perto da tartaruga dragão, na Encosta." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>O grupo perto da tartaruga dragão, na Encosta.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Os heróis atravessando a vegetação da Encosta.">
+              <img src="img/encosta-mina-2.jpg" alt="Os heróis atravessando a vegetação da Encosta." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Os heróis atravessando a vegetação da Encosta.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: Luta contra as aranhas na Câmara do minerador.">
+              <img src="img/encosta-mina-3.jpg" alt="Luta contra as aranhas na Câmara do minerador." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>Luta contra as aranhas na Câmara do minerador.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot-open" type="button" aria-label="Ampliar imagem: O grupo nos trilhos da Mina, com as lanternas acesas.">
+              <img src="img/encosta-mina-4.jpg" alt="O grupo nos trilhos da Mina, com as lanternas acesas." width="1280" height="720" loading="lazy" data-optional="true">
+            </button>
+            <figcaption>O grupo nos trilhos da Mina, com as lanternas acesas.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="ver-combate-callout">
+        <div class="callout">
+          <p id="ver-combate-callout"><strong>Quer ver as habilidades em tela cheia?</strong></p>
+          <p>As 8 fotos grandes dos novos efeitos visuais e as 4 capturas de ritmo das lutas ficam na página <a href="combate.html">Combate →</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
+  </footer>
+</body>
+</html>

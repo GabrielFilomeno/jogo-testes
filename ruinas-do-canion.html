@@ -5,20 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruínas do Cânion — Jogo</title>
   <meta name="description" content="O primeiro teste de Jogo: quatro heróis, inimigos no caminho e um chefe com três inimigos no fim.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <script src="js/gallery.js"></script>
+  <script src="js/nav.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="index.html">Jogo</a>
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="ruinas-do-canion.html" aria-current="page">Ruínas do Cânion</a>
-      <a href="encosta-mina.html">Encosta e Mina</a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a class="is-current" href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html" aria-current="page">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="hero">
       <svg class="hero-art" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <defs>
@@ -54,9 +74,13 @@
     </section>
 
     <div class="reading">
-      <a class="back-link" href="index.html">← Voltar para os testes</a>
+      <nav class="subnav" aria-label="Alternar entre os testes">
+        <a href="testes.html">Todos os testes</a>
+        <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+        <a href="ruinas-do-canion.html" aria-current="page">Ruínas do Cânion (1º teste)</a>
+      </nav>
 
-      <section aria-labelledby="what-to-do">
+      <section class="section-block" aria-labelledby="what-to-do">
         <h2 id="what-to-do">O que dá para fazer e ver</h2>
         <ul class="feature-list">
           <li>Controlar um dos quatro heróis e trocar de herói quando quiser; os outros continuam lutando sozinhos.</li>
@@ -71,62 +95,33 @@
         </ul>
       </section>
 
-      <section class="section-block" aria-labelledby="controls">
-        <h2 id="controls">Controles</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Tecla ou botão</th>
-                <th scope="col">O que faz</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>W A S D</td>
-                <td>Andar.</td>
-              </tr>
-              <tr>
-                <td>Clique direito no chão</td>
-                <td>Andar até o ponto.</td>
-              </tr>
-              <tr>
-                <td>Segurar o botão direito e arrastar</td>
-                <td>Girar a câmera.</td>
-              </tr>
-              <tr>
-                <td>Rodinha do mouse</td>
-                <td>Aproximar e afastar a câmera.</td>
-              </tr>
-              <tr>
-                <td>R</td>
-                <td>Ataque básico em sequência; o último golpe é o mais forte.</td>
-              </tr>
-              <tr>
-                <td>1 a 5</td>
-                <td>Usar as habilidades do herói controlado.</td>
-              </tr>
-              <tr>
-                <td>F1 a F4 ou Tab</td>
-                <td>Trocar de herói.</td>
-              </tr>
-              <tr>
-                <td>Espaço</td>
-                <td>Abrir e fechar a pausa tática.</td>
-              </tr>
-              <tr>
-                <td>Botão esquerdo</td>
-                <td>Escolher o alvo.</td>
-              </tr>
-            </tbody>
-          </table>
+      <section class="section-block" aria-labelledby="proximo-passo">
+        <h2 id="proximo-passo">Controles e teste atual</h2>
+        <div class="quick-grid">
+          <a class="quick-card" id="controls" href="controles.html">
+            <span class="quick-card-title">Ver os controles →</span>
+            <span class="quick-card-desc">Lista completa das teclas de movimento, câmera, combate e pausa tática.</span>
+          </a>
+          <a class="quick-card" href="encosta-mina.html">
+            <span class="quick-card-title">Ir para Encosta e Mina (atual) →</span>
+            <span class="quick-card-desc">Conheça o teste mais recente, com duas áreas ligadas, mina e novos efeitos.</span>
+          </a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p><a href="encosta-mina.html">Ver o teste Encosta e Mina e baixar para Windows</a></p>
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
   </footer>
 </body>
 </html>

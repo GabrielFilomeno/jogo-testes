@@ -4,33 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Encosta e Mina — Jogo</title>
-  <meta name="description" content="O teste atual de Jogo: explore a Encosta e a Mina, enfrente aranhas gigantes e baixe para Windows.">
+  <meta name="description" content="O teste atual de Jogo: explore a Encosta e a Mina, troque o estado da região e enfrente aranhas gigantes.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/nav.js"></script>
   <script src="js/gallery.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="index.html">Jogo</a>
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
-      <a href="encosta-mina.html" aria-current="page">Encosta e Mina</a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a class="is-current" href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html" aria-current="page">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero hero-photo">
+  <main id="conteudo">
+    <section class="hero hero-encosta">
       <div class="hero-inner">
         <p class="eyebrow">Teste atual</p>
         <h1>Encosta e Mina</h1>
         <p class="lead">Encosta e Mina é o teste atual, com duas áreas para explorar: uma encosta de deserto e uma mina. A passagem entre elas acontece quando você anda até a saída e a tela escurece. Dá para trocar a região entre dominada e libertada, enfrentar aranhas gigantes na mina e provocar uma tartaruga dragão, que só luta se for atacada.</p>
+        <div class="hero-actions">
+          <a class="button" href="baixar.html">Ir para Baixar</a>
+          <a class="button button-secondary" href="controles.html">Ver controles</a>
+        </div>
       </div>
     </section>
 
-    <div class="reading reading-top">
-      <a class="back-link" href="index.html">← Voltar para os testes</a>
+    <div class="reading">
+      <nav class="subnav" aria-label="Alternar entre os testes">
+        <a href="testes.html">Todos os testes</a>
+        <a href="encosta-mina.html" aria-current="page">Encosta e Mina (atual)</a>
+        <a href="ruinas-do-canion.html">Ruínas do Cânion (1º teste)</a>
+      </nav>
 
-      <section aria-labelledby="what-to-do">
+      <section class="section-block" aria-labelledby="what-to-do">
         <h2 id="what-to-do">O que dá para fazer e ver</h2>
         <ul class="feature-list">
           <li>Atravessar a Encosta, com areia clara, rochas, ruínas, um riacho com cascatas e mirantes com vista para o vale.</li>
@@ -44,96 +73,10 @@
         </ul>
       </section>
 
-      <section class="section-block" aria-labelledby="controls">
-        <h2 id="controls">Controles</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Tecla ou botão</th>
-                <th scope="col">O que faz</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>W A S D</td>
-                <td>Andar.</td>
-              </tr>
-              <tr>
-                <td>Clique direito no chão</td>
-                <td>Andar até o ponto.</td>
-              </tr>
-              <tr>
-                <td>Segurar o botão direito e arrastar</td>
-                <td>Girar a câmera.</td>
-              </tr>
-              <tr>
-                <td>Rodinha do mouse</td>
-                <td>Aproximar e afastar a câmera.</td>
-              </tr>
-              <tr>
-                <td>R</td>
-                <td>Ataque básico em sequência; o último golpe é o mais forte.</td>
-              </tr>
-              <tr>
-                <td>1 a 5</td>
-                <td>Usar as habilidades do herói controlado.</td>
-              </tr>
-              <tr>
-                <td>F1 a F4 ou Tab</td>
-                <td>Trocar de herói.</td>
-              </tr>
-              <tr>
-                <td>Espaço</td>
-                <td>Abrir e fechar a pausa tática.</td>
-              </tr>
-              <tr>
-                <td>Botão esquerdo</td>
-                <td>Escolher o alvo.</td>
-              </tr>
-              <tr>
-                <td>F9</td>
-                <td>Trocar entre a região dominada e a libertada.</td>
-              </tr>
-              <tr>
-                <td>F8</td>
-                <td>Trocar a luz de contorno dos heróis.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="section-block" aria-labelledby="download">
-        <h2 id="download">Baixar</h2>
-        <div class="download-box">
-          <p class="requirements"><strong>Requisitos mínimos:</strong> Windows 10 ou 11, 64 bits</p>
-          <div id="download-slot">
-            <button class="button" type="button" disabled>Em breve</button>
-          </div>
-          <noscript><p>Em breve.</p></noscript>
-        </div>
-      </section>
-
-      <section class="section-block" id="atualizacao-2026-12-08" aria-labelledby="update-2026-12-08">
-        <h2 id="update-2026-12-08">Atualização de <span class="nowrap">2026-12-08</span></h2>
-        <p class="section-intro">Novas fotos das áreas e do combate depois dos ajustes recentes no terreno, na iluminação e nas habilidades.</p>
-
-        <h3 class="section-subhead">O que mudou nas áreas</h3>
-        <ul class="feature-list">
-          <li><strong>Chão sem repetição:</strong> a areia e o solo da Encosta ficaram mais naturais, sem marcas repetidas.</li>
-          <li><strong>Encosta menor:</strong> o mapa ficou mais compacto e gostoso de percorrer entre as ruínas, o riacho e a boca da mina.</li>
-          <li><strong>Água e vale:</strong> riacho, queda-d'água e mirantes mostrando o rio e o vale lá embaixo.</li>
-          <li><strong>Mina com magia acesa em ~60%:</strong> os cristais e o salão mágico iluminam a caverna na medida, sem apagar os detalhes das pedras.</li>
-        </ul>
-
+      <section class="section-block" aria-labelledby="destaques-visuais">
+        <h2 id="destaques-visuais">Um pouco das duas áreas</h2>
+        <p class="section-intro">Clique em qualquer imagem para ampliar. Para ver todas as fotos atuais e anteriores, abra a <a href="galeria.html">Galeria</a>.</p>
         <div class="gallery">
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Entrada da Encosta mais compacta, com chão de areia sem repetição.">
-              <img src="img/slope-entrance-2026-12-08.jpg" alt="Entrada da Encosta mais compacta, com chão de areia sem repetição." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Entrada da Encosta mais compacta, com chão de areia sem repetição.</figcaption>
-          </figure>
           <figure class="shot">
             <button class="shot-open" type="button" aria-label="Ampliar imagem: Riacho com plantas, queda-d'água e o vale ao fundo na Encosta.">
               <img src="img/slope-falls-valley-2026-12-08.jpg" alt="Riacho com plantas, queda-d'água e o vale ao fundo na Encosta." width="1280" height="720" loading="lazy" data-optional="true">
@@ -153,149 +96,49 @@
             <figcaption>Trilhos da Mina iluminados pelas lanternas no túnel de entrada.</figcaption>
           </figure>
           <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido.">
-              <img src="img/mine-breach-magic-2026-12-08.jpg" alt="Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Passagem da Mina com os cristais acesos em ~60% e reflexo no chão úmido.</figcaption>
-          </figure>
-          <figure class="shot">
             <button class="shot-open" type="button" aria-label="Ampliar imagem: Salão das colunas no fundo da Mina com a magia acesa em ~60%.">
               <img src="img/mine-hall-magic-2026-12-08.jpg" alt="Salão das colunas no fundo da Mina com a magia acesa em ~60%." width="1280" height="720" loading="lazy" data-optional="true">
             </button>
             <figcaption>Salão das colunas no fundo da Mina com a magia acesa em ~60%.</figcaption>
           </figure>
         </div>
-
-        <h3 class="section-subhead">O que mudou no combate</h3>
-        <ul class="feature-list">
-          <li><strong>Três velocidades de combate:</strong> agora dá para ajustar o ritmo das lutas em três níveis.</li>
-          <li><strong>Efeitos em sincronia com os golpes:</strong> brilhos, impactos e habilidades acontecem no momento certo do acerto.</li>
-          <li><strong>Novos golpes e ritmo melhor:</strong> último ataque básico da Maga com projétil em arco, rajada de flechas da Arqueira e Meteoro mais rápido.</li>
-          <li><strong>Andar e correr:</strong> os heróis andam durante o combate e correm quando estão explorando.</li>
-        </ul>
-
-        <div class="gallery">
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Novo último ataque básico da Maga, com projétil em arco atingindo o inimigo.">
-              <img src="img/combat-mage-arc-2026-12-08.jpg" alt="Novo último ataque básico da Maga, com projétil em arco atingindo o inimigo." width="640" height="360" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Novo último ataque básico da Maga, com projétil em arco atingindo o inimigo.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Rajada da Arqueira lançando flechas para o alto na Chuva de Flechas.">
-              <img src="img/combat-archer-volley-2026-12-08.jpg" alt="Rajada da Arqueira lançando flechas para o alto na Chuva de Flechas." width="640" height="360" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Rajada da Arqueira lançando flechas para o alto na Chuva de Flechas.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Impacto do Meteoro da Maga, agora mais rápido e em sincronia com o dano.">
-              <img src="img/combat-mage-meteor-2026-12-08.jpg" alt="Impacto do Meteoro da Maga, agora mais rápido e em sincronia com o dano." width="640" height="360" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Impacto do Meteoro da Maga, agora mais rápido e em sincronia com o dano.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Efeito visual de melhoria do Guardião ao usar a habilidade Desafio.">
-              <img src="img/combat-guardian-buff-2026-12-08.jpg" alt="Efeito visual de melhoria do Guardião ao usar a habilidade Desafio." width="640" height="360" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Efeito visual de melhoria do Guardião ao usar a habilidade Desafio.</figcaption>
-          </figure>
-        </div>
       </section>
-    </div>
 
-    <div class="page-body page-body-band">
-      <section class="section-block" id="combate" aria-labelledby="combat-heading">
-        <h2 id="combat-heading">Combate</h2>
-        <p class="section-intro">Os novos efeitos visuais do combate em fotos grandes — cada herói tem cores próprias para aparecer bem na areia sob o sol, sem exagero no brilho. Clique em qualquer foto para abrir em tela cheia.</p>
-        <div class="gallery gallery-large">
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Arqueira — Chuva de Flechas: feixes dourados e azul-aço caindo sobre toda a área marcada no chão.">
-              <img src="img/combat-vfx-arrow-rain-2026-12-08.jpg" alt="Arqueira — Chuva de Flechas: feixes dourados e azul-aço caindo sobre toda a área marcada no chão." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Arqueira — Chuva de Flechas:</strong> feixes dourados e azul-aço caindo sobre toda a área marcada no chão.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Foulken — Redemoinho: corte contínuo de 360° em dourado e azul-aço girando em volta dele com o machado.">
-              <img src="img/combat-vfx-whirlwind-2026-12-08.jpg" alt="Foulken — Redemoinho: corte contínuo de 360° em dourado e azul-aço girando em volta dele com o machado." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Foulken — Redemoinho:</strong> corte contínuo de 360° em dourado e azul-aço girando em volta dele com o machado.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Maga — Meteoro: rocha em brasa descendo sobre a área marcada para explodir em fogo e fumaça no impacto.">
-              <img src="img/combat-vfx-meteor-2026-12-08.jpg" alt="Maga — Meteoro: rocha em brasa descendo sobre a área marcada para explodir em fogo e fumaça no impacto." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Maga — Meteoro:</strong> rocha em brasa descendo sobre a área marcada para explodir em fogo e fumaça no impacto.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Maga — Prisão de Gelo: cristais de gelo azul brotando da areia em volta do alvo para congelar quem está na área.">
-              <img src="img/combat-vfx-ice-prison-2026-12-08.jpg" alt="Maga — Prisão de Gelo: cristais de gelo azul brotando da areia em volta do alvo para congelar quem está na área." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Maga — Prisão de Gelo:</strong> cristais de gelo azul brotando da areia em volta do alvo para congelar quem está na área.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Guardião — Terremoto: golpe com o escudo no chão que levanta poeira e abre uma onda de choque em volta dele.">
-              <img src="img/combat-vfx-quake-2026-12-08.jpg" alt="Guardião — Terremoto: golpe com o escudo no chão que levanta poeira e abre uma onda de choque em volta dele." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Guardião — Terremoto:</strong> golpe com o escudo no chão que levanta poeira e abre uma onda de choque em volta dele.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Guardião — Grito de Desafio: onda âmbar se espalhando pelo chão para chamar a atenção dos inimigos próximos.">
-              <img src="img/combat-vfx-challenge-2026-12-08.jpg" alt="Guardião — Grito de Desafio: onda âmbar se espalhando pelo chão para chamar a atenção dos inimigos próximos." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Guardião — Grito de Desafio:</strong> onda âmbar se espalhando pelo chão para chamar a atenção dos inimigos próximos.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Foulken — Salto Brutal: salto sobre o alvo com impacto forte no chão, levantando poeira e onda de choque na queda.">
-              <img src="img/combat-vfx-brutal-leap-2026-12-08.jpg" alt="Foulken — Salto Brutal: salto sobre o alvo com impacto forte no chão, levantando poeira e onda de choque na queda." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Foulken — Salto Brutal:</strong> salto sobre o alvo com impacto forte no chão, levantando poeira e onda de choque na queda.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Foulken — Ataque básico: arco de corte do machado no instante do acerto, com faíscas de impacto no alvo.">
-              <img src="img/combat-vfx-melee-slash-2026-12-08.jpg" alt="Foulken — Ataque básico: arco de corte do machado no instante do acerto, com faíscas de impacto no alvo." width="1920" height="1080" loading="lazy" data-optional="true">
-            </button>
-            <figcaption><strong>Foulken — Ataque básico:</strong> arco de corte do machado no instante do acerto, com faíscas de impacto no alvo.</figcaption>
-          </figure>
-        </div>
-      </section>
-    </div>
-
-    <div class="reading reading-tail">
-      <section class="section-block" aria-labelledby="pictures">
-        <h2 id="pictures">Imagens anteriores</h2>
-        <div class="gallery" id="gallery">
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: O grupo perto da tartaruga dragão, na Encosta.">
-              <img src="img/encosta-mina-1.jpg" alt="O grupo perto da tartaruga dragão, na Encosta." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>O grupo perto da tartaruga dragão, na Encosta.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Os heróis atravessando a vegetação da Encosta.">
-              <img src="img/encosta-mina-2.jpg" alt="Os heróis atravessando a vegetação da Encosta." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Os heróis atravessando a vegetação da Encosta.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: Luta contra as aranhas na Câmara do minerador.">
-              <img src="img/encosta-mina-3.jpg" alt="Luta contra as aranhas na Câmara do minerador." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>Luta contra as aranhas na Câmara do minerador.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-open" type="button" aria-label="Ampliar imagem: O grupo nos trilhos da Mina, com as lanternas acesas.">
-              <img src="img/encosta-mina-4.jpg" alt="O grupo nos trilhos da Mina, com as lanternas acesas." width="1280" height="720" loading="lazy" data-optional="true">
-            </button>
-            <figcaption>O grupo nos trilhos da Mina, com as lanternas acesas.</figcaption>
-          </figure>
+      <section class="section-block" aria-labelledby="continuar-explorando">
+        <h2 id="continuar-explorando">Continue por aqui</h2>
+        <div class="quick-grid">
+          <a class="quick-card" id="combate" href="combate.html">
+            <span class="quick-card-title">Combate em fotos grandes →</span>
+            <span class="quick-card-desc">Veja os novos efeitos de habilidades de cada herói em tela cheia.</span>
+          </a>
+          <a class="quick-card" id="controls" href="controles.html">
+            <span class="quick-card-title">Controles e atalhos →</span>
+            <span class="quick-card-desc">Todas as teclas para jogar, incluindo F9 (região) e F8 (contorno).</span>
+          </a>
+          <a class="quick-card" id="atualizacao-2026-12-08" href="novidades.html#atualizacao-2026-12-08">
+            <span class="quick-card-title">Novidades de 2026-12-08 →</span>
+            <span class="quick-card-desc">O que mudou nas áreas e no combate na atualização mais recente.</span>
+          </a>
+          <a class="quick-card" id="download" href="baixar.html">
+            <span class="quick-card-title">Baixar para Windows →</span>
+            <span class="quick-card-desc">Requisitos mínimos e o botão de download do teste Encosta e Mina.</span>
+          </a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p><a href="ruinas-do-canion.html">Ver o primeiro teste: Ruínas do Cânion</a></p>
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
   </footer>
-  <script src="js/downloads.js"></script>
 </body>
 </html>

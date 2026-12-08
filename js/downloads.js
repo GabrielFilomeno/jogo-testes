@@ -45,4 +45,9 @@ window.SiteDownloads = {
   meta.textContent = [kindLabel].concat(details).join(" · ");
 
   slot.replaceChildren(link, meta);
+
+  const pendingNotes = document.querySelectorAll("[data-download-pending]");
+  for (const note of pendingNotes) {
+    note.hidden = true;
+  }
 })();

@@ -4,81 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jogo — Testes</title>
-  <meta name="description" content="Conheça os dois testes de Jogo e baixe o teste Encosta e Mina para Windows.">
+  <meta name="description" content="Conheça Jogo, explore os dois testes disponíveis, veja o combate, os controles e as novidades.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <script src="js/gallery.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/gallery.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="index.html">Jogo</a>
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
-      <a href="encosta-mina.html">Encosta e Mina</a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero hero-photo">
+  <main id="conteudo">
+    <section class="hero hero-home">
       <div class="hero-inner">
         <p class="eyebrow">Testes do jogo</p>
         <h1>Jogo</h1>
-        <p class="lead">Um RPG de fantasia para computador, com um grupo de quatro heróis, combate em tempo real com pausa tática e áreas para explorar. Aqui você encontra os dois testes do projeto: o primeiro, uma fase com inimigos e um chefe no fim; e o teste atual, com a Encosta e a Mina. Jogue e conte o que achou.</p>
+        <p class="lead">Um RPG de fantasia para computador, com um grupo de quatro heróis, combate em tempo real com pausa tática e áreas para explorar. Aqui você encontra os dois testes do projeto, as fotos novas, os controles e o que mudou. Jogue e conte o que achou.</p>
+        <div class="hero-actions">
+          <a class="button" href="encosta-mina.html">Conhecer o teste atual</a>
+          <a class="button button-secondary" href="combate.html">Ver o combate</a>
+        </div>
       </div>
     </section>
 
     <div class="page-body">
-      <section class="cards" aria-label="Testes disponíveis">
-        <article class="card">
-          <div class="card-media">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="dusk-sky-b" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2f3577"/>
-                  <stop offset="0.38" stop-color="#9a6a8c"/>
-                  <stop offset="0.72" stop-color="#eba56a"/>
-                  <stop offset="1" stop-color="#f7d394"/>
-                </linearGradient>
-              </defs>
-              <rect width="1280" height="720" fill="url(#dusk-sky-b)"/>
-              <path fill="#93649a" d="M0 478 C140 438 268 414 420 428 C572 442 654 478 806 452 C958 426 1032 388 1160 402 C1218 409 1254 418 1280 414 L1280 720 L0 720 Z"/>
-              <path fill="#6c4c86" d="M0 556 C150 516 306 516 452 552 C606 590 726 548 872 520 C1018 492 1136 520 1280 500 L1280 720 L0 720 Z"/>
-              <path fill="#43335f" d="M0 642 C170 606 332 654 520 646 C706 638 812 584 984 590 C1126 595 1204 632 1280 620 L1280 720 L0 720 Z"/>
-              <g fill="#2f2549">
-                <path d="M866 606 L866 478 L872 456 L878 470 L886 462 L886 606 Z"/>
-                <rect x="860" y="596" width="32" height="10" rx="2"/>
-                <path d="M928 606 L928 432 L936 410 L942 424 L950 416 L950 606 Z"/>
-                <rect x="920" y="426" width="38" height="10" rx="2"/>
-                <rect x="922" y="596" width="34" height="10" rx="2"/>
-                <path d="M862 448 L952 436 L954 450 L864 462 Z"/>
-                <path d="M1006 606 L1006 522 L1012 504 L1016 516 L1024 510 L1024 606 Z"/>
-                <rect x="1000" y="596" width="30" height="10" rx="2"/>
-                <rect x="956" y="594" width="64" height="14" rx="4" transform="rotate(-9 988 601)"/>
-                <rect x="970" y="576" width="26" height="16" rx="3" transform="rotate(16 983 584)"/>
-              </g>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h2>Ruínas do Cânion</h2>
-            <p>O primeiro teste: uma fase de cânion com quatro heróis, inimigos no caminho e um chefe acompanhado de três inimigos no final.</p>
-            <a class="card-link" href="ruinas-do-canion.html">Ver o teste</a>
-          </div>
-        </article>
+      <section class="section-block" aria-labelledby="testes-disponiveis">
+        <h2 id="testes-disponiveis">Os dois testes</h2>
+        <p class="section-intro">O projeto tem dois testes: o atual, com exploração entre a Encosta e a Mina, e o primeiro teste, focado em uma fase de cânion com chefe no fim.</p>
+        <div class="cards">
+          <article class="card card-featured">
+            <div class="card-media">
+              <img src="img/slope-falls-valley-2026-12-08.jpg" alt="Riacho, queda-d'água e o vale ao fundo na Encosta." width="1280" height="720" data-optional="true">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge">Teste atual</span>
+              </div>
+              <h3>Encosta e Mina</h3>
+              <p>Duas áreas ligadas por uma passagem, com deserto, ruínas, uma mina, aranhas gigantes e uma tartaruga dragão para quem quiser brigar.</p>
+              <div class="card-actions">
+                <a class="card-link" href="encosta-mina.html">Ver Encosta e Mina →</a>
+                <a class="card-link" href="baixar.html">Baixar →</a>
+              </div>
+            </div>
+          </article>
 
-        <article class="card">
-          <div class="card-media">
-            <img src="img/encosta-mina-3.jpg" alt="" width="1280" height="720" data-optional="true">
-          </div>
-          <div class="card-body">
-            <h2>Encosta e Mina</h2>
-            <p>O teste atual: duas áreas ligadas por uma passagem, com deserto, ruínas, uma mina, aranhas gigantes e uma tartaruga dragão para quem quiser brigar.</p>
-            <a class="card-link" href="encosta-mina.html">Ver o teste e baixar</a>
-          </div>
-        </article>
+          <article class="card">
+            <div class="card-media">
+              <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="dusk-sky-home" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2f3577"/>
+                    <stop offset="0.38" stop-color="#9a6a8c"/>
+                    <stop offset="0.72" stop-color="#eba56a"/>
+                    <stop offset="1" stop-color="#f7d394"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1280" height="720" fill="url(#dusk-sky-home)"/>
+                <path fill="#93649a" d="M0 478 C140 438 268 414 420 428 C572 442 654 478 806 452 C958 426 1032 388 1160 402 C1218 409 1254 418 1280 414 L1280 720 L0 720 Z"/>
+                <path fill="#6c4c86" d="M0 556 C150 516 306 516 452 552 C606 590 726 548 872 520 C1018 492 1136 520 1280 500 L1280 720 L0 720 Z"/>
+                <path fill="#43335f" d="M0 642 C170 606 332 654 520 646 C706 638 812 584 984 590 C1126 595 1204 632 1280 620 L1280 720 L0 720 Z"/>
+                <g fill="#2f2549">
+                  <path d="M866 606 L866 478 L872 456 L878 470 L886 462 L886 606 Z"/>
+                  <rect x="860" y="596" width="32" height="10" rx="2"/>
+                  <path d="M928 606 L928 432 L936 410 L942 424 L950 416 L950 606 Z"/>
+                  <rect x="920" y="426" width="38" height="10" rx="2"/>
+                  <rect x="922" y="596" width="34" height="10" rx="2"/>
+                  <path d="M862 448 L952 436 L954 450 L864 462 Z"/>
+                  <path d="M1006 606 L1006 522 L1012 504 L1016 516 L1024 510 L1024 606 Z"/>
+                  <rect x="1000" y="596" width="30" height="10" rx="2"/>
+                  <rect x="956" y="594" width="64" height="14" rx="4" transform="rotate(-9 988 601)"/>
+                  <rect x="970" y="576" width="26" height="16" rx="3" transform="rotate(16 983 584)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-muted">Primeiro teste</span>
+              </div>
+              <h3>Ruínas do Cânion</h3>
+              <p>Uma fase de cânion com quatro heróis, inimigos no caminho e um chefe acompanhado de três inimigos no final.</p>
+              <div class="card-actions">
+                <a class="card-link" href="ruinas-do-canion.html">Ver Ruínas do Cânion →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="acesso-rapido">
+        <h2 id="acesso-rapido">O que você procura?</h2>
+        <div class="quick-grid">
+          <a class="quick-card" href="combate.html">
+            <span class="quick-card-title">Combate →</span>
+            <span class="quick-card-desc">Veja os novos efeitos de cada herói em fotos grandes e como funciona a pausa tática.</span>
+          </a>
+          <a class="quick-card" href="galeria.html">
+            <span class="quick-card-title">Galeria →</span>
+            <span class="quick-card-desc">Fotos atuais da Encosta e da Mina, separadas das imagens de versões anteriores.</span>
+          </a>
+          <a class="quick-card" href="controles.html">
+            <span class="quick-card-title">Controles →</span>
+            <span class="quick-card-desc">Teclas e botões para andar, girar a câmera, usar habilidades e pausar a luta.</span>
+          </a>
+          <a class="quick-card" href="baixar.html">
+            <span class="quick-card-title">Baixar →</span>
+            <span class="quick-card-desc">Requisitos para Windows e o link de download assim que a nova versão sair.</span>
+          </a>
+        </div>
       </section>
 
       <section class="section-block" aria-labelledby="update-2026-12-08">
-        <h2 id="update-2026-12-08">Atualização de <span class="nowrap">2026-12-08</span></h2>
+        <h2 id="update-2026-12-08">Última atualização · <span class="nowrap">2026-12-08</span></h2>
         <p class="section-intro">Chegaram fotos novas da Encosta menor (com chão sem repetição, água e vista do vale), da Mina com a magia acesa em ~60% e dos novos efeitos de combate em três velocidades.</p>
         <div class="gallery">
           <figure class="shot">
@@ -107,14 +169,24 @@
           </figure>
         </div>
         <p class="section-more section-links">
-          <a class="card-link" href="encosta-mina.html#combate">Ver a seção Combate em fotos grandes →</a>
-          <a class="card-link" href="encosta-mina.html#atualizacao-2026-12-08">Ver todas as fotos e detalhes da atualização →</a>
+          <a class="card-link" href="novidades.html#atualizacao-2026-12-08">Ler todas as novidades de 2026-12-08 →</a>
+          <a class="card-link" href="combate.html">Ver o combate em fotos grandes →</a>
+          <a class="card-link" href="galeria.html">Abrir a galeria completa →</a>
         </p>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
     <p>Página feita para os testadores de Jogo.</p>
   </footer>
 </body>

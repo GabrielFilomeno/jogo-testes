@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controles — Jogo</title>
+  <meta name="description" content="Guia rápido de controles para jogar Jogo no computador: movimento, câmera, combate, pausa tática e atalhos da Encosta e Mina.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html" aria-current="page">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">Como jogar</p>
+        <h1>Controles</h1>
+        <p class="lead">Todos os comandos para andar, girar a câmera e lutar no teclado e mouse. Os dois primeiros blocos funcionam nos dois testes; o último traz os atalhos próprios de Encosta e Mina.</p>
+      </div>
+    </section>
+
+    <div class="reading">
+      <div class="callout">
+        <p><strong>Dica rápida:</strong> aperte <kbd>Espaço</kbd> a qualquer momento da luta para congelar o tempo na pausa tática e escolher o que cada herói vai fazer.</p>
+      </div>
+
+      <section class="section-block" id="movimento" aria-labelledby="movimento-titulo">
+        <h2 id="movimento-titulo">Movimento e câmera</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tecla ou botão</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td>
+                <td>Andar.</td>
+              </tr>
+              <tr>
+                <td><kbd>Clique direito no chão</kbd></td>
+                <td>Andar até o ponto.</td>
+              </tr>
+              <tr>
+                <td><kbd>Segurar botão direito e arrastar</kbd></td>
+                <td>Girar a câmera.</td>
+              </tr>
+              <tr>
+                <td><kbd>Rodinha do mouse</kbd></td>
+                <td>Aproximar e afastar a câmera.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block" id="combate-controles" aria-labelledby="combate-controles-titulo">
+        <h2 id="combate-controles-titulo">Combate e equipe</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tecla ou botão</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>R</kbd></td>
+                <td>Ataque básico em sequência; o último golpe é o mais forte.</td>
+              </tr>
+              <tr>
+                <td><kbd>1</kbd> <span class="key-sep">a</span> <kbd>5</kbd></td>
+                <td>Usar as habilidades do herói controlado.</td>
+              </tr>
+              <tr>
+                <td><kbd>F1</kbd> <span class="key-sep">a</span> <kbd>F4</kbd> <span class="key-sep">ou</span> <kbd>Tab</kbd></td>
+                <td>Trocar de herói.</td>
+              </tr>
+              <tr>
+                <td><kbd>Espaço</kbd></td>
+                <td>Abrir e fechar a pausa tática.</td>
+              </tr>
+              <tr>
+                <td><kbd>Botão esquerdo</kbd></td>
+                <td>Escolher o alvo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block" id="atalhos-encosta" aria-labelledby="atalhos-encosta-titulo">
+        <div class="badge-row">
+          <span class="badge">Só em Encosta e Mina</span>
+        </div>
+        <h2 id="atalhos-encosta-titulo">Atalhos de teste</h2>
+        <p class="section-intro">Estes dois atalhos funcionam no teste atual (<a href="encosta-mina.html">Encosta e Mina</a>) para experimentar variações visuais na hora.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tecla</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>F9</kbd></td>
+                <td>Trocar entre a região dominada e a libertada: mudam a luz, as cores, as plantas e o brilho da magenita.</td>
+              </tr>
+              <tr>
+                <td><kbd>F8</kbd></td>
+                <td>Trocar a luz de contorno dos heróis entre nenhuma, suave e forte.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="controles-proximos">
+        <h2 id="controles-proximos">Pronto para jogar?</h2>
+        <div class="quick-grid">
+          <a class="quick-card" href="baixar.html">
+            <span class="quick-card-title">Ir para Baixar →</span>
+            <span class="quick-card-desc">Veja os requisitos para Windows e acompanhe a liberação do arquivo.</span>
+          </a>
+          <a class="quick-card" href="combate.html">
+            <span class="quick-card-title">Ver o combate →</span>
+            <span class="quick-card-desc">Conheça as habilidades dos heróis em fotos grandes.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
+  </footer>
+</body>
+</html>

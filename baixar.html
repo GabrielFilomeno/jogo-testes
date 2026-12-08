@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixar — Jogo</title>
+  <meta name="description" content="Baixe o teste atual Encosta e Mina de Jogo para Windows e veja os requisitos mínimos.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a class="nav-cta" href="baixar.html" aria-current="page">Baixar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">Versão para computador</p>
+        <h1>Baixar Jogo</h1>
+        <p class="lead">Aqui fica o arquivo para testar <strong>Encosta e Mina</strong> no Windows. Assim que a nova versão for liberada, o botão abaixo fica ativo.</p>
+      </div>
+    </section>
+
+    <div class="reading">
+      <section class="section-block" id="download" aria-labelledby="download-titulo">
+        <div class="badge-row">
+          <span class="badge">Teste atual · Encosta e Mina</span>
+        </div>
+        <h2 id="download-titulo">Baixar para Windows</h2>
+        <div class="download-box">
+          <p class="requirements"><strong>Requisitos mínimos:</strong> Windows 10 ou 11, 64 bits</p>
+          <div id="download-slot">
+            <button class="button" type="button" disabled>Em breve</button>
+          </div>
+          <noscript><p class="download-note">Em breve.</p></noscript>
+          <p class="download-note" data-download-pending>O teste está sendo preparado para download. Enquanto isso, você pode conferir os controles e as fotos recentes.</p>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="enquanto-isso">
+        <h2 id="enquanto-isso">Enquanto o arquivo não abre</h2>
+        <div class="quick-grid">
+          <a class="quick-card" href="controles.html">
+            <span class="quick-card-title">Ler os controles →</span>
+            <span class="quick-card-desc">Saiba como andar, pausar a luta e usar as habilidades antes de abrir o jogo.</span>
+          </a>
+          <a class="quick-card" href="encosta-mina.html">
+            <span class="quick-card-title">O que explorar em Encosta e Mina →</span>
+            <span class="quick-card-desc">Veja a lista de áreas, inimigos e atalhos incluídos no teste atual.</span>
+          </a>
+          <a class="quick-card" href="combate.html">
+            <span class="quick-card-title">Ver o combate →</span>
+            <span class="quick-card-desc">Confira os 8 novos efeitos de habilidades em fotos grandes.</span>
+          </a>
+          <a class="quick-card" href="novidades.html">
+            <span class="quick-card-title">Ver as novidades →</span>
+            <span class="quick-card-desc">Acompanhe tudo o que mudou nas últimas atualizações.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
+  </footer>
+  <script src="js/downloads.js"></script>
+</body>
+</html>
