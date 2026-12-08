@@ -24,6 +24,7 @@ document.addEventListener(
 
     let overlay = null;
     let overlayImage = null;
+    let overlayCaption = null;
     let closeButton = null;
     let current = -1;
     let lastFocus = null;
@@ -49,7 +50,10 @@ document.addEventListener(
       overlayImage = document.createElement("img");
       overlayImage.alt = "";
 
-      overlay.append(closeButton, overlayImage);
+      overlayCaption = document.createElement("p");
+      overlayCaption.className = "lightbox-caption";
+
+      overlay.append(closeButton, overlayImage, overlayCaption);
       document.body.append(overlay);
 
       overlay.addEventListener("click", close);
@@ -65,6 +69,11 @@ document.addEventListener(
       const source = list[current];
       overlayImage.src = source.currentSrc || source.src;
       overlayImage.alt = source.alt;
+      const figure = source.closest("figure");
+      const caption = figure ? figure.querySelector("figcaption") : null;
+      const text = caption ? caption.textContent.trim() : source.alt;
+      overlayCaption.textContent = text;
+      overlayCaption.hidden = text.length === 0;
     }
 
     function open(index) {

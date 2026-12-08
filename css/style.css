@@ -194,6 +194,19 @@ button:focus-visible {
   padding: 2rem 1.25rem 3rem;
 }
 
+.reading-top {
+  padding-bottom: 0;
+}
+
+.reading-tail {
+  padding-top: 0;
+}
+
+.page-body-band {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -266,6 +279,12 @@ button:focus-visible {
 
 .section-more {
   margin: 1.15rem 0 0;
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
 }
 
 .nowrap {
@@ -391,6 +410,21 @@ a.button:hover {
   gap: 1rem;
 }
 
+.gallery-large {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.gallery-large .shot figcaption {
+  padding: 0.9rem 1.15rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.gallery-large .shot figcaption strong {
+  color: var(--gold);
+}
+
 .shot {
   margin: 0;
   overflow: hidden;
@@ -441,8 +475,10 @@ a.button:hover {
   inset: 0;
   z-index: 50;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   padding: 3.5rem 1.5rem 1.5rem;
   background: rgba(8, 6, 16, 0.92);
   cursor: zoom-out;
@@ -454,11 +490,19 @@ a.button:hover {
 
 .lightbox img {
   max-width: 92vw;
-  max-height: 86vh;
+  max-height: 82vh;
   width: auto;
   height: auto;
   object-fit: contain;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+  max-width: min(92vw, 960px);
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: center;
 }
 
 .lightbox-close {
@@ -512,6 +556,11 @@ a.button:hover {
   .reading,
   .page-body {
     padding-top: 1.25rem;
+  }
+
+  .reading-tail,
+  .page-body-band {
+    padding-top: 0;
   }
 
   td:first-child {
