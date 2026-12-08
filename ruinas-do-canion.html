@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruínas do Cânion — Jogo</title>
+  <meta name="description" content="O primeiro teste de Jogo: quatro heróis, inimigos no caminho e um chefe com três inimigos no fim.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/gallery.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Jogo</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="ruinas-do-canion.html" aria-current="page">Ruínas do Cânion</a>
+      <a href="encosta-mina.html">Encosta e Mina</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-art" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="dusk-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f3577"/>
+            <stop offset="0.38" stop-color="#9a6a8c"/>
+            <stop offset="0.72" stop-color="#eba56a"/>
+            <stop offset="1" stop-color="#f7d394"/>
+          </linearGradient>
+        </defs>
+        <rect width="1280" height="720" fill="url(#dusk-sky)"/>
+        <path fill="#93649a" d="M0 478 C140 438 268 414 420 428 C572 442 654 478 806 452 C958 426 1032 388 1160 402 C1218 409 1254 418 1280 414 L1280 720 L0 720 Z"/>
+        <path fill="#6c4c86" d="M0 556 C150 516 306 516 452 552 C606 590 726 548 872 520 C1018 492 1136 520 1280 500 L1280 720 L0 720 Z"/>
+        <path fill="#43335f" d="M0 642 C170 606 332 654 520 646 C706 638 812 584 984 590 C1126 595 1204 632 1280 620 L1280 720 L0 720 Z"/>
+        <g fill="#2f2549">
+          <path d="M866 606 L866 478 L872 456 L878 470 L886 462 L886 606 Z"/>
+          <rect x="860" y="596" width="32" height="10" rx="2"/>
+          <path d="M928 606 L928 432 L936 410 L942 424 L950 416 L950 606 Z"/>
+          <rect x="920" y="426" width="38" height="10" rx="2"/>
+          <rect x="922" y="596" width="34" height="10" rx="2"/>
+          <path d="M862 448 L952 436 L954 450 L864 462 Z"/>
+          <path d="M1006 606 L1006 522 L1012 504 L1016 516 L1024 510 L1024 606 Z"/>
+          <rect x="1000" y="596" width="30" height="10" rx="2"/>
+          <rect x="956" y="594" width="64" height="14" rx="4" transform="rotate(-9 988 601)"/>
+          <rect x="970" y="576" width="26" height="16" rx="3" transform="rotate(16 983 584)"/>
+        </g>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Primeiro teste</p>
+        <h1>Ruínas do Cânion</h1>
+        <p class="lead">Ruínas do Cânion é o primeiro teste do jogo. Você atravessa um cânion com um grupo de quatro heróis, enfrenta inimigos pelo caminho e chega a um chefe acompanhado de três inimigos. O combate acontece em tempo real e pode ser pausado a qualquer momento para dar ordens ao grupo.</p>
+      </div>
+    </section>
+
+    <div class="reading">
+      <a class="back-link" href="index.html">← Voltar para os testes</a>
+
+      <section aria-labelledby="what-to-do">
+        <h2 id="what-to-do">O que dá para fazer e ver</h2>
+        <ul class="feature-list">
+          <li>Controlar um dos quatro heróis e trocar de herói quando quiser; os outros continuam lutando sozinhos.</li>
+          <li>Usar o ataque básico em uma sequência de três ou quatro golpes, com o último golpe mais forte.</li>
+          <li>Usar cinco habilidades por herói, com efeitos de fogo, gelo, raio e golpes que empurram ou derrubam.</li>
+          <li>Parar o tempo na pausa tática, ver a intenção dos inimigos e deixar até três ordens na fila de cada herói.</li>
+          <li>Treinar em um boneco parado no começo da fase, sem perigo de morrer.</li>
+          <li>Ligar as opções de teste: recargas zeradas, vida infinita e mana ou vigor infinitos.</li>
+          <li>Ver os avisos no chão antes dos ataques de área e sair do lugar para desviar.</li>
+          <li>Acompanhar a luta pela interface: retratos do grupo, vida, mana, vigor, barra de habilidades, vida do chefe e números de dano.</li>
+          <li>Se o grupo cair, voltar ao último ponto seguro e tentar de novo.</li>
+        </ul>
+      </section>
+
+      <section class="section-block" aria-labelledby="controls">
+        <h2 id="controls">Controles</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tecla ou botão</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>W A S D</td>
+                <td>Andar.</td>
+              </tr>
+              <tr>
+                <td>Clique direito no chão</td>
+                <td>Andar até o ponto.</td>
+              </tr>
+              <tr>
+                <td>Segurar o botão direito e arrastar</td>
+                <td>Girar a câmera.</td>
+              </tr>
+              <tr>
+                <td>Rodinha do mouse</td>
+                <td>Aproximar e afastar a câmera.</td>
+              </tr>
+              <tr>
+                <td>R</td>
+                <td>Ataque básico em sequência; o último golpe é o mais forte.</td>
+              </tr>
+              <tr>
+                <td>1 a 5</td>
+                <td>Usar as habilidades do herói controlado.</td>
+              </tr>
+              <tr>
+                <td>F1 a F4 ou Tab</td>
+                <td>Trocar de herói.</td>
+              </tr>
+              <tr>
+                <td>Espaço</td>
+                <td>Abrir e fechar a pausa tática.</td>
+              </tr>
+              <tr>
+                <td>Botão esquerdo</td>
+                <td>Escolher o alvo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="encosta-mina.html">Ver o teste Encosta e Mina e baixar para Windows</a></p>
+  </footer>
+</body>
+</html>
