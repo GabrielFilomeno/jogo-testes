@@ -250,6 +250,30 @@ button:focus-visible {
 
 .section-block {
   margin-top: 2.5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.section-subhead {
+  margin: 1.75rem 0 0.75rem;
+  color: var(--gold);
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+}
+
+.section-intro {
+  margin: 0 0 1.1rem;
+  color: var(--soft);
+}
+
+.section-more {
+  margin: 1.15rem 0 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.section-block .gallery {
+  margin-top: 1rem;
 }
 
 .feature-list {
