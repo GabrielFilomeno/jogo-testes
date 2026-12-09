@@ -43,13 +43,13 @@
       <div class="page-head-inner">
         <p class="eyebrow">Como jogar</p>
         <h1>Controles</h1>
-        <p class="lead">Todos os comandos para andar, girar a câmera e lutar no teclado e mouse. Os dois primeiros blocos funcionam nos dois testes; o último traz os atalhos próprios de Encosta e Mina.</p>
+        <p class="lead">Comandos de teclado e mouse da versão atual de Encosta e Mina.</p>
       </div>
     </section>
 
     <div class="reading">
       <div class="callout">
-        <p><strong>Dica rápida:</strong> aperte <kbd>Espaço</kbd> a qualquer momento da luta para congelar o tempo na pausa tática e escolher o que cada herói vai fazer.</p>
+        <p>Aperte <kbd>Espaço</kbd> para pausar a luta e enfileirar até três ordens por herói. Aperte de novo para executar as ordens.</p>
       </div>
 
       <section class="section-block" id="movimento" aria-labelledby="movimento-titulo">
@@ -65,11 +65,11 @@
             <tbody>
               <tr>
                 <td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td>
-                <td>Andar.</td>
+                <td>Andar. Na pausa tática, mover a câmera.</td>
               </tr>
               <tr>
-                <td><kbd>Clique direito no chão</kbd></td>
-                <td>Andar até o ponto.</td>
+                <td><kbd>Clique direito rápido no chão</kbd></td>
+                <td>Andar até o ponto. Na pausa tática, enfileirar o movimento.</td>
               </tr>
               <tr>
                 <td><kbd>Segurar botão direito e arrastar</kbd></td>
@@ -78,6 +78,14 @@
               <tr>
                 <td><kbd>Rodinha do mouse</kbd></td>
                 <td>Aproximar e afastar a câmera.</td>
+              </tr>
+              <tr>
+                <td><kbd>T</kbd></td>
+                <td>Mudar a velocidade do grupo durante a exploração.</td>
+              </tr>
+              <tr>
+                <td><kbd>M</kbd> ou <kbd>Clique esquerdo no minimapa</kbd></td>
+                <td>Abrir o mapa e pausar o jogo. Use M ou Esc para fechar o mapa.</td>
               </tr>
             </tbody>
           </table>
@@ -96,12 +104,12 @@
             </thead>
             <tbody>
               <tr>
-                <td><kbd>R</kbd></td>
-                <td>Ataque básico em sequência; o último golpe é o mais forte.</td>
+                <td><kbd>R</kbd> ou <kbd>Clique direito rápido no inimigo</kbd></td>
+                <td>Dar um ataque básico ou enfileirá-lo durante a pausa tática. Segure R para continuar a sequência durante a luta.</td>
               </tr>
               <tr>
-                <td><kbd>1</kbd> <span class="key-sep">a</span> <kbd>5</kbd></td>
-                <td>Usar as habilidades do herói controlado.</td>
+                <td><kbd>1</kbd> <span class="key-sep">a</span> <kbd>8</kbd> ou <kbd>Clique na barra de habilidades</kbd></td>
+                <td>Usar uma habilidade ou enfileirá-la durante a pausa tática. Se aparecer a mira, confirme com o botão esquerdo.</td>
               </tr>
               <tr>
                 <td><kbd>F1</kbd> <span class="key-sep">a</span> <kbd>F4</kbd> <span class="key-sep">ou</span> <kbd>Tab</kbd></td>
@@ -113,7 +121,31 @@
               </tr>
               <tr>
                 <td><kbd>Botão esquerdo</kbd></td>
-                <td>Escolher o alvo.</td>
+                <td>Escolher ou confirmar um alvo. Na pausa tática, também seleciona um herói com um clique nele.</td>
+              </tr>
+              <tr>
+                <td><kbd>Backspace</kbd></td>
+                <td>Desfazer a última ordem da fila do herói selecionado.</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Cancelar a mira, limpar a fila do herói na pausa tática ou abrir o menu quando não houver nada para cancelar.</td>
+              </tr>
+              <tr>
+                <td><kbd>F</kbd>, <kbd>G</kbd> e <kbd>H</kbd></td>
+                <td>F manda os aliados atacarem o alvo escolhido. G reagrupa o grupo onde você clicar. H mantém o herói no lugar até você apertar H de novo.</td>
+              </tr>
+              <tr>
+                <td><kbd>Q</kbd> e <kbd>E</kbd></td>
+                <td>Usar uma poção de vida com Q ou de mana ou vigor com E.</td>
+              </tr>
+              <tr>
+                <td><kbd>Y</kbd></td>
+                <td>Alternar entre três velocidades de combate.</td>
+              </tr>
+              <tr>
+                <td><kbd>F10</kbd></td>
+                <td>Abrir os ajustes do combate.</td>
               </tr>
             </tbody>
           </table>
@@ -125,7 +157,7 @@
           <span class="badge">Só em Encosta e Mina</span>
         </div>
         <h2 id="atalhos-encosta-titulo">Atalhos de teste</h2>
-        <p class="section-intro">Estes dois atalhos funcionam no teste atual (<a href="encosta-mina.html">Encosta e Mina</a>) para experimentar variações visuais na hora.</p>
+        <p class="section-intro">Atalhos para o tutorial e para as variações visuais da Encosta e Mina.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -136,8 +168,12 @@
             </thead>
             <tbody>
               <tr>
+                <td><kbd>F7</kbd></td>
+                <td>Pular o tutorial junto ao boneco de treino da Encosta.</td>
+              </tr>
+              <tr>
                 <td><kbd>F9</kbd></td>
-                <td>Trocar entre a região dominada e a libertada: mudam a luz, as cores, as plantas e o brilho da magenita.</td>
+                <td>Alternar entre as três fases da região (viva, dominada e libertada). Mudam a luz, as cores, as plantas e o brilho da magenita.</td>
               </tr>
               <tr>
                 <td><kbd>F8</kbd></td>
@@ -153,7 +189,7 @@
         <div class="quick-grid">
           <a class="quick-card" href="baixar.html">
             <span class="quick-card-title">Ir para Baixar →</span>
-            <span class="quick-card-desc">Veja os requisitos para Windows e acompanhe a liberação do arquivo.</span>
+            <span class="quick-card-desc">Veja os requisitos para Windows e baixe a versão atual.</span>
           </a>
           <a class="quick-card" href="combate.html">
             <span class="quick-card-title">Ver o combate →</span>

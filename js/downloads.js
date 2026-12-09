@@ -5,11 +5,11 @@
 // kind can be "installer" or "zip"; it only changes the small label.
 window.SiteDownloads = {
   encostaMina: {
-    available: false,
-    url: "",
-    version: "",
-    sizeMB: null,
-    kind: "installer"
+    available: true,
+    url: "https://github.com/GabrielFilomeno/jogo-testes/releases/download/build-2026-12-09/Jogo-2026-12-09.zip",
+    version: "2026-12-09",
+    sizeMB: 425,
+    kind: "zip"
   }
 };
 
