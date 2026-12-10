@@ -33,6 +33,7 @@
         <a href="galeria.html">Galeria</a>
         <a href="controles.html">Controles</a>
         <a href="novidades.html">Novidades</a>
+        <a href="report.html">Enviar report</a>
         <a class="nav-cta" href="baixar.html" aria-current="page">Baixar</a>
       </nav>
     </div>
@@ -53,14 +54,52 @@
           <span class="badge">Teste atual · Encosta e Mina</span>
         </div>
         <h2 id="download-titulo">Baixar para Windows</h2>
-        <div class="download-box">
-          <p class="requirements"><strong>Requisitos mínimos:</strong> Windows 10 ou 11, 64 bits</p>
-          <div id="download-slot">
-            <button class="button" type="button" disabled>Em breve</button>
+        <div class="gate-box" id="password-gate">
+          <h3>Digite a senha dos testes</h3>
+          <p class="section-intro">O download é exclusivo para quem recebeu a senha com o Gabriel. Você só precisa digitar uma vez neste navegador.</p>
+          <form class="gate-form" id="gate-form" novalidate>
+            <div class="field">
+              <label for="gate-password">Senha</label>
+              <input class="text-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Senha passada pelo Gabriel" required>
+            </div>
+            <button class="button" id="gate-submit" type="submit">Liberar download</button>
+          </form>
+          <p class="form-error" id="gate-error" role="alert" hidden></p>
+          <noscript><p class="download-note">Ative o JavaScript no navegador para digitar a senha e liberar o download.</p></noscript>
+        </div>
+
+        <div id="download-unlocked" hidden>
+          <div class="gate-status-bar">
+            <span>Acesso liberado para baixar o jogo.</span>
+            <button class="link-button" type="button" data-gate-logout>Bloquear / trocar senha</button>
           </div>
-          <noscript><p class="download-note">Para baixar sem JavaScript, encontre o ZIP <a href="https://github.com/GabrielFilomeno/jogo-testes/releases">nas versões publicadas no GitHub</a>.</p></noscript>
-          <p class="download-note">Extraia todo o conteúdo do ZIP para uma pasta e abra <strong>Jogo.exe</strong> dentro dela.</p>
-          <p class="download-note" data-download-pending>O teste está sendo preparado para download. Enquanto isso, você pode conferir os controles e as fotos recentes.</p>
+          <div class="download-box">
+            <p class="requirements"><strong>Requisitos mínimos:</strong> Windows 10 ou 11, 64 bits</p>
+
+            <div class="name-gate" id="download-name-gate" hidden>
+              <p class="section-intro">Antes de baixar, informe seu nome ou apelido para o Gabriel saber quem está testando. Fica salvo neste navegador.</p>
+              <form class="gate-form" id="download-name-form" novalidate>
+                <div class="field">
+                  <label for="download-tester-name">Seu nome ou apelido</label>
+                  <input class="text-input" id="download-tester-name" name="testerName" type="text" maxlength="60" autocomplete="name" placeholder="Como o Gabriel te chama" required>
+                </div>
+                <button class="button" id="download-name-submit" type="submit">Continuar para o download</button>
+              </form>
+              <p class="form-error" id="download-name-error" role="alert" hidden></p>
+            </div>
+
+            <div id="download-ready" hidden>
+              <p class="download-tester-row">
+                <span>Baixando como <strong id="download-tester-label"></strong></span>
+                <button class="link-button" id="download-change-name" type="button">Alterar nome</button>
+              </p>
+              <div id="download-slot">
+                <button class="button" type="button" disabled>Em breve</button>
+              </div>
+              <p class="download-note">Extraia todo o conteúdo do ZIP para uma pasta e abra <strong>Jogo.exe</strong> dentro dela.</p>
+              <p class="download-note" data-download-pending>O teste está sendo preparado para download. Enquanto isso, você pode conferir os controles e as fotos recentes.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -96,10 +135,13 @@
       <a href="galeria.html">Galeria</a>
       <a href="controles.html">Controles</a>
       <a href="novidades.html">Novidades</a>
+      <a href="report.html">Enviar report</a>
       <a href="baixar.html">Baixar</a>
     </nav>
     <p>Página feita para os testadores de Jogo.</p>
   </footer>
+  <script src="js/protected-config.js"></script>
+  <script src="js/gate.js"></script>
   <script src="js/downloads.js"></script>
 </body>
 </html>

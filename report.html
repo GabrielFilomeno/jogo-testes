@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enviar report — Jogo</title>
+  <meta name="description" content="Envie suas pastas de report criadas com F12 dentro de Jogo para ajudar o Gabriel a melhorar o jogo.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <script src="js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="26" height="26">
+        <span>Jogo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="testes.html">Testes</a>
+        <div class="nav-sub" aria-label="Páginas dos testes">
+          <a href="encosta-mina.html">Encosta e Mina (atual)</a>
+          <a href="ruinas-do-canion.html">Ruínas do Cânion</a>
+        </div>
+        <a href="combate.html">Combate</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="controles.html">Controles</a>
+        <a href="novidades.html">Novidades</a>
+        <a href="report.html" aria-current="page">Enviar report</a>
+        <a class="nav-cta" href="baixar.html">Baixar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">Área dos testadores</p>
+        <h1>Enviar report</h1>
+        <p class="lead">Mande para o Gabriel as pastas de report criadas com <kbd>F12</kbd> dentro do jogo — erros, ideias, dúvidas ou momentos que ficaram bons.</p>
+      </div>
+    </section>
+
+    <div class="reading">
+      <section class="section-block" aria-labelledby="sobre-report-titulo">
+        <h2 id="sobre-report-titulo">Como funciona o report</h2>
+        <p class="section-intro">Quando você aperta <kbd>F12</kbd> jogando, o jogo congela a cena para você marcar o momento, escrever um comentário e escolher tags. Isso cria uma pasta pronta para enviar. Em breve, o próprio jogo também vai enviar reports sozinho pelo menu do <kbd>Esc</kbd> (botão <strong>Enviar reports</strong>).</p>
+        <div class="report-info-grid">
+          <div class="info-card">
+            <h3>Onde fica a pasta</h3>
+            <p>O jogo salva cada report em uma pasta separada dentro de <code>Documentos\Jogo\Reports\</code>.</p>
+          </div>
+          <div class="info-card">
+            <h3>O que vai dentro</h3>
+            <p>Imagens e vídeo curto do jogo, o save daquele momento e o registro de erros do jogo. <strong>Nada pessoal</strong> — nem o seu nome de usuário do Windows.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="envio" aria-labelledby="envio-titulo">
+        <h2 id="envio-titulo">Mandar pasta de report</h2>
+
+        <div class="callout report-phone-notice" role="note">
+          <p><strong>Reports são enviados pelo computador.</strong></p>
+          <p>As pastas de report ficam salvas no Windows, onde você joga. Quando estiver no computador, abra esta página por lá para arrastar ou escolher a pasta do report.</p>
+        </div>
+
+        <div class="report-desktop-only">
+          <noscript>
+            <div class="callout">
+              <p>Ative o JavaScript no navegador para digitar a senha dos testes e enviar seus reports.</p>
+            </div>
+          </noscript>
+
+          <div class="gate-box" id="password-gate">
+            <h3>Digite a senha dos testes</h3>
+            <p class="section-intro">O envio de reports é protegido pela mesma senha usada para baixar o jogo. Você só precisa digitar uma vez neste navegador.</p>
+            <form class="gate-form" id="gate-form" novalidate>
+              <div class="field">
+                <label for="gate-password">Senha</label>
+                <input class="text-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Senha passada pelo Gabriel" required>
+              </div>
+              <button class="button" id="gate-submit" type="submit">Liberar envio</button>
+            </form>
+            <p class="form-error" id="gate-error" role="alert" hidden></p>
+          </div>
+
+          <div id="report-unlocked" hidden>
+            <div class="gate-status-bar">
+              <span>Acesso liberado para enviar reports.</span>
+              <button class="link-button" type="button" data-gate-logout>Bloquear / trocar senha</button>
+            </div>
+
+            <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Arraste a pasta do report aqui ou clique para escolher a pasta no computador">
+              <div class="drop-zone-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  <path d="M12 11v6"></path>
+                  <path d="m9 14 3-3 3 3"></path>
+                </svg>
+              </div>
+              <p class="drop-zone-title">Arraste a pasta do report aqui</p>
+              <p class="drop-zone-sub">Ou clique nesta caixa para abrir o gerenciador de arquivos e escolher a pasta. Também aceita arquivo <strong>.zip</strong> e vários reports de uma vez (até 200 MB cada).</p>
+              <div class="drop-zone-actions">
+                <button class="button button-small" id="pick-folder-btn" type="button">Escolher pasta</button>
+                <button class="button button-secondary button-small" id="pick-zip-btn" type="button">Escolher .zip</button>
+              </div>
+            </div>
+            <input class="sr-only" id="folder-input" type="file" webkitdirectory directory multiple>
+            <input class="sr-only" id="zip-input" type="file" accept=".zip,application/zip" multiple>
+
+            <p class="form-error" id="drop-feedback" role="alert" hidden></p>
+
+            <div class="report-list" id="report-list" aria-live="polite"></div>
+
+            <div class="report-send-panel" id="report-send-panel" hidden>
+              <div class="field">
+                <label for="tester-name">Seu nome ou apelido (opcional)</label>
+                <input class="text-input" id="tester-name" name="testerName" type="text" maxlength="60" placeholder="Para o Gabriel saber quem mandou">
+              </div>
+              <p class="consent-line">Ao enviar, você concorda que o Gabriel use essas imagens e dados para melhorar o jogo.</p>
+              <div class="send-actions">
+                <button class="button" id="send-all-btn" type="button" disabled>Enviar report</button>
+                <span class="report-details" id="send-summary" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Links do rodapé">
+      <a href="index.html">Início</a>
+      <a href="testes.html">Testes</a>
+      <a href="combate.html">Combate</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="controles.html">Controles</a>
+      <a href="novidades.html">Novidades</a>
+      <a href="report.html">Enviar report</a>
+      <a href="baixar.html">Baixar</a>
+    </nav>
+    <p>Página feita para os testadores de Jogo.</p>
+  </footer>
+  <script src="js/vendor/jszip.min.js"></script>
+  <script src="js/protected-config.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
