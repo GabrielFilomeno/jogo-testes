@@ -173,6 +173,13 @@ function handleLauncher_(body, props) {
       var id = ids[manifest.files[j].sha256 + ".gz"];
       if (id) manifest.files[j].id = id; else complete = false;
     }
+    // Pacotes de arquivos pequenos (um pedido em vez de centenas).
+    if (complete && manifest.packs) {
+      for (var p = 0; p < manifest.packs.length && complete; p++) {
+        var pid = ids[manifest.packs[p].sha256 + ".gz"];
+        if (pid) manifest.packs[p].id = pid; else complete = false;
+      }
+    }
     if (complete && manifest.launcher) {
       var lid = ids[manifest.launcher.sha256 + ".gz"];
       if (lid) manifest.launcher.id = lid; else complete = false;

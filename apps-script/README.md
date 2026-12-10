@@ -183,4 +183,5 @@ O launcher pergunta ao script qual é a versão atual do jogo. Detalhes do launc
 ### Regras
 - Lê `channel.json` e entrega a versão **mais nova cujos arquivos já subiram todos** para `blobs/`; enquanto a nova ainda sobe, entrega a anterior.
 - Deixa a pasta `blobs/` como **"qualquer pessoa com o link pode ver"** (os arquivos herdam), para o launcher baixar sem login. Os nomes são impressões digitais; sem a lista da versão, ninguém sabe o que baixar.
+- Também entrega o id de cada **pacote** (`manifest.packs`): os arquivos pequenos da versão juntos num arquivo só, para a primeira instalação fazer um pedido em vez de centenas. A versão só é entregue quando os pacotes também já subiram.
 - Guarda a resposta por 10 minutos (cache do Apps Script).
