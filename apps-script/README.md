@@ -156,3 +156,31 @@ Regras aplicadas pelo `Code.gs`:
 - Qualquer arquivo listado em `files` faltando, com extensão fora de `.json .jpg .png .mp4 .txt`, tamanho diferente ou SHA-256 diferente → **recusa** o report inteiro.
 - Qualquer arquivo presente no ZIP que não seja `report.json` nem esteja em `files` → **descarta** (não salva nem solto nem dentro do ZIP final) e informa o nome em `dropped`.
 - Onde fica salvo: `projeto-jogo-reports/<YYYY-MM-DD>_<codigo>_<n>/`, contendo os arquivos verificados soltos, o ZIP verificado (`<id>.zip`) e um pequeno `sender.json` com apelido/origem/data.
+
+---
+
+## Launcher dos testers (`action: "launcher"`)
+
+O launcher pergunta ao script qual é a versão atual do jogo. Detalhes do launcher no repositório do jogo, em `docs/launcher.md`.
+
+### Configurar (uma vez)
+1. Em **Propriedades de script**, adicione **`LAUNCHER_KEY`** com o valor guardado em `game-reports/secrets/apps-script-keys.txt` (o mesmo que vai embutido no launcher). É uma chave separada da `UPLOAD_KEY`: dá para trocar uma sem mexer na outra.
+2. Opcional: **`LAUNCHER_FOLDER`** (padrão `projeto-jogo-testes/launcher`).
+3. **Implantar** → **Gerenciar implantações** → lápis → **Nova versão** → **Implantar** (o endereço `/exec` continua o mesmo).
+
+### Pedido
+```json
+{ "action": "launcher", "launcherKey": "<LAUNCHER_KEY>" }
+```
+
+### Resposta
+```json
+{ "ok": true, "manifest": { "format": 1, "version": "2026-12-10", "exe": "Jogo.exe",
+  "files": [ { "path": "Jogo.exe", "size": 123, "sha256": "...", "packedSize": 100, "id": "<id do arquivo no Drive>" } ],
+  "launcher": { "version": "1.0.0", "size": 1, "sha256": "...", "packedSize": 1, "id": "..." } } }
+```
+
+### Regras
+- Lê `channel.json` e entrega a versão **mais nova cujos arquivos já subiram todos** para `blobs/`; enquanto a nova ainda sobe, entrega a anterior.
+- Deixa a pasta `blobs/` como **"qualquer pessoa com o link pode ver"** (os arquivos herdam), para o launcher baixar sem login. Os nomes são impressões digitais; sem a lista da versão, ninguém sabe o que baixar.
+- Guarda a resposta por 10 minutos (cache do Apps Script).

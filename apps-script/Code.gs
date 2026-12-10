@@ -52,6 +52,12 @@ function doPost(e) {
     }
 
     var props = PropertiesService.getScriptProperties();
+
+    // Launcher dos testers: tem chave própria (LAUNCHER_KEY), separada da chave de envio de reports.
+    if (body && body.action === "launcher") {
+      return handleLauncher_(body, props);
+    }
+
     var expectedUploadKey = props.getProperty("UPLOAD_KEY") || "";
     var signingKey = props.getProperty("SIGNING_KEY") || "";
     var rootFolderName = props.getProperty("ROOT_FOLDER") || "projeto-jogo-reports";
@@ -72,6 +78,11 @@ function doPost(e) {
 
     if (action === "download") {
       return handleDownloadLog_(body, downloadSheetName);
+    }
+
+    // Site dos testes (depois da senha): link do launcher para baixar.
+    if (action === "launcherDownload") {
+      return handleLauncherDownload_(props);
     }
 
     if (!signingKey) {
@@ -104,6 +115,135 @@ function doPost(e) {
       error: "Erro interno ao receber o report: " + (err && err.message ? err.message : String(err))
     });
   }
+}
+
+// ---------------------------------------------------------------------------
+// Launcher dos testers
+// Pasta no Drive (LAUNCHER_FOLDER, padrão "projeto-jogo-testes/launcher"):
+//   channel.json            {"versions": ["2026-12-10", ...]}  (mais nova por último)
+//   manifests/<versão>.json lista de arquivos da versão (caminho, tamanho, sha256)
+//   blobs/<sha256>.gz       cada arquivo do jogo, compactado, com o nome da impressão digital
+// Responde a versão mais nova cujos arquivos já subiram TODOS para o Drive,
+// com o id do Drive de cada arquivo, para o launcher baixar pela API do Drive.
+// ---------------------------------------------------------------------------
+var LAUNCHER_CACHE_SECONDS = 600;
+
+function handleLauncher_(body, props) {
+  var expected = props.getProperty("LAUNCHER_KEY") || "";
+  if (!expected) {
+    return jsonResponse({ ok: false, error: "Servidor ainda não configurado (falta LAUNCHER_KEY nas Propriedades de script)." });
+  }
+  if (typeof body.launcherKey !== "string" || !constantTimeEqual(body.launcherKey, expected)) {
+    return jsonResponse({ ok: false, error: "Chave do launcher inválida." });
+  }
+
+  var folder = findFolderByPath_(props.getProperty("LAUNCHER_FOLDER") || "projeto-jogo-testes/launcher");
+  if (!folder) return jsonResponse({ ok: false, error: "Nenhuma versão publicada ainda." });
+  var blobsFolder = findSubfolder_(folder, "blobs");
+  var manifestsFolder = findSubfolder_(folder, "manifests");
+  var channelFile = newestFileByName_(folder, "channel.json");
+  if (!blobsFolder || !manifestsFolder || !channelFile) {
+    return jsonResponse({ ok: false, error: "Nenhuma versão publicada ainda." });
+  }
+
+  // Os arquivos herdam o compartilhamento da pasta: o launcher baixa sem login.
+  if (blobsFolder.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+    blobsFolder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  }
+
+  var versions = (JSON.parse(channelFile.getBlob().getDataAsString("UTF-8")).versions || []).slice();
+  var cache = CacheService.getScriptCache();
+  var ids = null;
+
+  for (var i = versions.length - 1; i >= 0; i--) {
+    var version = String(versions[i]);
+    var cacheKey = "launcher-m-" + version;
+    var cached = cache.get(cacheKey);
+    if (cached) {
+      return jsonResponse({ ok: true, manifest: JSON.parse(cached) });
+    }
+
+    var manifestFile = newestFileByName_(manifestsFolder, version + ".json");
+    if (!manifestFile) continue;
+    var manifest = JSON.parse(manifestFile.getBlob().getDataAsString("UTF-8"));
+    if (!ids) ids = listBlobIds_(blobsFolder);
+
+    var complete = true;
+    for (var j = 0; j < manifest.files.length && complete; j++) {
+      var id = ids[manifest.files[j].sha256 + ".gz"];
+      if (id) manifest.files[j].id = id; else complete = false;
+    }
+    if (complete && manifest.launcher) {
+      var lid = ids[manifest.launcher.sha256 + ".gz"];
+      if (lid) manifest.launcher.id = lid; else complete = false;
+    }
+    if (!complete) continue; // ainda subindo para o Drive: entrega a anterior
+
+    // Novidades de todas as versões (a mais nova primeiro), para o aviso e a lista do launcher.
+    var notesFile = newestFileByName_(folder, "notes.json");
+    if (notesFile) {
+      try {
+        manifest.notes = JSON.parse(notesFile.getBlob().getDataAsString("UTF-8")).versions || [];
+      } catch (notesErr) {
+        // Sem novidades legíveis o launcher continua funcionando.
+      }
+    }
+
+    var text = JSON.stringify(manifest);
+    if (text.length < 90000) cache.put(cacheKey, text, LAUNCHER_CACHE_SECONDS);
+    return jsonResponse({ ok: true, manifest: manifest });
+  }
+  return jsonResponse({ ok: false, error: "A versão nova ainda está subindo para o Drive. Tente de novo em alguns minutos." });
+}
+
+function handleLauncherDownload_(props) {
+  var path = props.getProperty("LAUNCHER_EXE_PATH") || "projeto-jogo-testes/JogoLauncher.exe";
+  var cut = path.lastIndexOf("/");
+  var folder = findFolderByPath_(path.substring(0, cut));
+  var file = folder ? newestFileByName_(folder, path.substring(cut + 1)) : null;
+  if (!file) return jsonResponse({ ok: false, error: "O launcher ainda não foi publicado." });
+  if (file.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  }
+  return jsonResponse({
+    ok: true,
+    url: "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(file.getId()) + "&export=download&confirm=t",
+    sizeBytes: file.getSize(),
+    updated: Utilities.formatDate(file.getLastUpdated(), DOWNLOAD_TIMEZONE, "yyyy-MM-dd")
+  });
+}
+
+function findFolderByPath_(path) {
+  var folder = DriveApp.getRootFolder();
+  var parts = String(path).split("/");
+  for (var i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    folder = findSubfolder_(folder, parts[i]);
+    if (!folder) return null;
+  }
+  return folder;
+}
+
+// O Drive aceita dois arquivos com o mesmo nome (por exemplo, depois de um conflito de sincronização): vale o mais novo.
+function newestFileByName_(folder, name) {
+  var it = folder.getFilesByName(name);
+  var best = null;
+  while (it.hasNext()) {
+    var f = it.next();
+    if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f;
+  }
+  return best;
+}
+
+function listBlobIds_(blobsFolder) {
+  var ids = {};
+  var it = blobsFolder.getFiles();
+  while (it.hasNext()) {
+    var f = it.next();
+    var name = f.getName();
+    if (/^[0-9a-f]{64}\.gz$/.test(name) && !ids[name]) ids[name] = f.getId();
+  }
+  return ids;
 }
 
 function handleDownloadLog_(body, sheetName) {

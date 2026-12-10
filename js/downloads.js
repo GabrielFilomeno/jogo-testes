@@ -159,9 +159,95 @@
     nameErrorEl.hidden = !msg;
   }
 
-  function renderDownloadSlot(config, testerName) {
+  // Pede ao programa do Google o link do launcher (instala o jogo e avisa das versões novas).
+  // Se ele ainda não tiver essa função, o site continua entregando o zip.
+  async function fetchLauncherLink() {
+    var cfg = resolveUploadConfig();
+    if (!cfg.endpoint || window.SiteGate.isPlaceholder(cfg.endpoint) || !cfg.uploadKey || window.SiteGate.isPlaceholder(cfg.uploadKey)) {
+      return null;
+    }
+    try {
+      var resp = await window.fetch(cfg.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        redirect: "follow",
+        body: JSON.stringify({ action: "launcherDownload", uploadKey: cfg.uploadKey })
+      });
+      var data = JSON.parse(await resp.text());
+      if (resp.ok && data && data.ok === true && typeof data.url === "string" && /^https:\/\//.test(data.url)) {
+        return data;
+      }
+    } catch (e) {
+      // Sem launcher: segue com o zip.
+    }
+    return null;
+  }
+
+  function setHowTo(text) {
+    var howTo = document.querySelectorAll("[data-download-howto]");
+    for (var i = 0; i < howTo.length; i++) {
+      howTo[i].textContent = text;
+    }
+  }
+
+  function zipButton(dl, testerName, label) {
+    var link = document.createElement("a");
+    link.className = label ? "link-button" : "button";
+    link.id = label ? "download-zip-link" : "download-btn";
+    link.href = dl.url;
+    link.rel = "noopener noreferrer";
+    link.textContent = label || "Baixar para Windows";
+    link.addEventListener("click", function () {
+      // Registra o download em segundo plano sem bloquear o navegador.
+      sendDownloadLog(testerName, dl.version || "", true);
+    });
+    return link;
+  }
+
+  async function renderDownloadSlot(config, testerName) {
     var dl = config && config.download ? config.download : null;
     var pendingNotes = document.querySelectorAll("[data-download-pending]");
+    var zipReady = dl && dl.available && !window.SiteGate.isPlaceholder(dl.url);
+
+    var waiting = document.createElement("p");
+    waiting.className = "download-meta";
+    waiting.textContent = "Preparando o download…";
+    slot.replaceChildren(waiting);
+
+    var launcher = await fetchLauncherLink();
+    if (launcher) {
+      var btn = document.createElement("a");
+      btn.className = "button";
+      btn.id = "download-btn";
+      btn.href = launcher.url;
+      btn.rel = "noopener noreferrer";
+      btn.textContent = "Baixar o launcher para Windows";
+      btn.addEventListener("click", function () {
+        sendDownloadLog(testerName, "launcher " + (launcher.updated || ""), true);
+      });
+
+      var meta = document.createElement("p");
+      meta.className = "download-meta";
+      var kb = Math.max(1, Math.round((launcher.sizeBytes || 0) / 1024));
+      meta.textContent = "Launcher · " + kb + " KB · instala o jogo e avisa quando tiver versão nova";
+
+      var parts = [btn, meta];
+      if (zipReady) {
+        var alt = document.createElement("p");
+        alt.className = "download-note";
+        alt.append("Prefere sem launcher? ");
+        alt.append(zipButton(dl, testerName, "Baixar o jogo em zip" + (dl.version ? " (versão " + dl.version + ")" : "")));
+        parts.push(alt);
+      }
+      slot.replaceChildren.apply(slot, parts);
+      setHowTo("Abra o JogoLauncher.exe que você baixou e clique em Instalar: ele baixa o jogo e cria um atalho \"Jogo (testes)\" na área de trabalho. " +
+        "Se o Windows mostrar \"O Windows protegeu o computador\", clique em \"Mais informações\" e depois em \"Executar assim mesmo\". " +
+        "Sempre que tiver versão nova, o launcher avisa e mostra o que mudou; você escolhe se atualiza.");
+      for (var k = 0; k < pendingNotes.length; k++) {
+        pendingNotes[k].hidden = true;
+      }
+      return;
+    }
 
     if (!dl || !dl.available) {
       var soonBtn = document.createElement("button");
@@ -185,11 +271,11 @@
     }
     var kindLabel = dl.kind === "installer" ? "Instalador" : "Arquivo zip";
 
-    var meta = document.createElement("p");
-    meta.className = "download-meta";
-    meta.textContent = [kindLabel].concat(details).join(" · ");
+    var zipMeta = document.createElement("p");
+    zipMeta.className = "download-meta";
+    zipMeta.textContent = [kindLabel].concat(details).join(" · ");
 
-    if (window.SiteGate.isPlaceholder(dl.url)) {
+    if (!zipReady) {
       var waitingBtn = document.createElement("button");
       waitingBtn.className = "button";
       waitingBtn.type = "button";
@@ -200,22 +286,11 @@
       note.className = "download-note";
       note.textContent = "Acesso liberado! O arquivo está sendo colocado no Google Drive e o botão vai ficar ativo assim que o link for atualizado.";
 
-      slot.replaceChildren(waitingBtn, meta, note);
+      slot.replaceChildren(waitingBtn, zipMeta, note);
     } else {
-      var link = document.createElement("a");
-      link.className = "button";
-      link.id = "download-btn";
-      link.href = dl.url;
-      link.rel = "noopener noreferrer";
-      link.textContent = "Baixar para Windows";
-
-      link.addEventListener("click", function () {
-        // Registra o download em segundo plano sem bloquear o navegador.
-        sendDownloadLog(testerName, dl.version || "", true);
-      });
-
-      slot.replaceChildren(link, meta);
+      slot.replaceChildren(zipButton(dl, testerName), zipMeta);
     }
+    setHowTo("Extraia todo o conteúdo do ZIP para uma pasta e abra Jogo.exe dentro dela.");
 
     for (var j = 0; j < pendingNotes.length; j++) {
       pendingNotes[j].hidden = true;
